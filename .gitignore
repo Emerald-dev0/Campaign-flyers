@@ -1,0 +1,13 @@
+# packaged archive — rebuild with: cd campaign && zip -rq ../dist/father-figure-campaign-suite.zip \
+#   00-contact-sheet.png 0*-*/ assets README.md tools
+dist/
+
+# local tooling (node_modules, chromium libs, ad-hoc screenshots)
+tools/node_modules/
+tools/photo/**
+tmp/
+*.log
+
+# OS noise
+.DS_Store
+Thumbs.db
