@@ -1,0 +1,144 @@
+/* ============================================================
+   GRAPHIC 04 — THE OFFICE
+   1080 × 1350 · 4:5 · the statement edition
+
+   The strongest crop in the series: face up, high key, no
+   caption. One sentence carries the whole frame. Negative
+   space is the argument.
+   ============================================================ */
+
+.canvas{
+  width:1080px; height:1350px;
+  background:linear-gradient(168deg, #14131c 0%, #0f0e16 46%, #0a0911 100%);
+  color:var(--on-dark);
+}
+
+/* a single column of light behind the head — the "stage" */
+.stage{
+  position:absolute; z-index:1;
+  left:270px; top:-260px;
+  width:980px; height:1180px;
+  background:radial-gradient(50% 50% at 50% 50%, rgba(214,186,214,.20) 0%, rgba(140,110,150,.09) 44%, rgba(20,18,28,0) 72%);
+  filter:blur(6px);
+}
+
+/* ---------- the plate ---------- */
+.plate{
+  position:absolute; z-index:2;
+  right:-176px; top:-6px;
+  width:940px;
+}
+.plate img{
+  width:100%; height:auto;
+  filter:contrast(1.06) brightness(.98) saturate(.9);
+  -webkit-mask-image:
+    linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.55) 8%, #000 22%, #000 100%),
+    linear-gradient(180deg, #000 0%, #000 74%, rgba(0,0,0,.55) 90%, rgba(0,0,0,0) 100%);
+  -webkit-mask-composite:source-in;
+          mask-image:
+    linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.55) 8%, #000 22%, #000 100%),
+    linear-gradient(180deg, #000 0%, #000 74%, rgba(0,0,0,.55) 90%, rgba(0,0,0,0) 100%);
+  mask-composite:intersect;
+}
+
+/* a plum wash so the copy side stays legible under the type */
+.fade{
+  position:absolute; inset:0; z-index:3; pointer-events:none;
+  background:
+    linear-gradient(90deg, rgba(9,8,15,.985) 0%, rgba(9,8,15,.95) 30%, rgba(9,8,15,.72) 44%, rgba(9,8,15,.22) 55%, rgba(9,8,15,0) 66%),
+    linear-gradient(0deg, rgba(8,7,13,1) 0%, rgba(8,7,13,.90) 16%, rgba(8,7,13,.42) 30%, rgba(8,7,13,0) 44%);
+}
+
+/* ---------- masthead ---------- */
+.mast{
+  position:absolute; z-index:12;
+  top:56px; left:64px; right:64px;
+  display:flex; align-items:flex-start; justify-content:space-between;
+}
+.mast .lockup__org{ color:rgba(246,240,227,.94); }
+.mast .lockup__sub{ color:rgba(246,240,227,.46); }
+.lockup__divide{ width:1px; align-self:stretch; background:rgba(246,240,227,.18); }
+.mast__right{
+  text-align:right; font-size:8px; line-height:1.9; letter-spacing:.24em;
+  color:rgba(246,240,227,.42);
+}
+
+/* ---------- statement ---------- */
+.statement{
+  position:absolute; z-index:12;
+  left:64px; bottom:350px;
+  width:620px;
+}
+.statement__k{
+  display:block; margin-bottom:20px; margin-left:4px;
+  font-size:9px; letter-spacing:.34em;
+  color:var(--copper-2);
+}
+.statement__h{
+  font-family:'Fraunces', Georgia, serif;
+  font-variation-settings:'opsz' 144,'SOFT' 0,'WONK' 1,'wght' 316;
+  font-size:92px; line-height:.95; letter-spacing:-.034em;
+  color:#f7f1e3;
+  text-shadow:0 12px 50px rgba(0,0,0,.55);
+}
+.statement__h em{
+  font-style:italic;
+  font-variation-settings:'opsz' 144,'SOFT' 60,'WONK' 1,'wght' 300;
+  color:var(--copper-2);
+}
+
+/* ---------- the short line under it ---------- */
+.below{
+  position:absolute; z-index:12;
+  left:68px; bottom:214px; width:392px;
+}
+.below__rule{
+  width:52px; height:1px; margin-bottom:16px;
+  background:rgba(246,240,227,.42);
+}
+.below__p{
+  font-family:'Newsreader', Georgia, serif;
+  font-variation-settings:'opsz' 18,'wght' 340;
+  font-size:16.5px; line-height:1.52;
+  color:rgba(246,240,227,.62);
+}
+
+/* ---------- footer ---------- */
+.foot{
+  position:absolute; z-index:12;
+  left:0; right:0; bottom:0;
+  display:flex; align-items:flex-end; justify-content:space-between;
+  padding:0 64px 48px;
+}
+.foot::before{
+  content:""; position:absolute; left:64px; right:64px; top:-26px; height:1px;
+  background:linear-gradient(90deg, rgba(246,240,227,.26), rgba(246,240,227,.03));
+}
+.foot__name{
+  display:flex; align-items:center;
+  font-family:'Fraunces', Georgia, serif;
+  font-variation-settings:'opsz' 96,'SOFT' 0,'WONK' 0,'wght' 372;
+  font-size:46px; line-height:1; text-transform:uppercase;
+  letter-spacing:.012em;
+  color:#f7f1e3;
+}
+.foot__name .foil-slash{ width:6px; height:32px; margin-left:11px; }
+.foot__meta{ display:flex; flex-direction:column; align-items:flex-end; gap:6px; text-align:right; }
+.foot__role{
+  font-family:'Archivo', Arial, sans-serif;
+  font-variation-settings:'wght' 620;
+  font-size:11px; letter-spacing:.20em; text-transform:uppercase;
+  color:var(--copper-2);
+}
+.foot__sub{
+  font-family:'Plex Mono', monospace;
+  font-size:8px; letter-spacing:.22em; text-transform:uppercase;
+  color:rgba(246,240,227,.40);
+}
+
+.marks{ position:absolute; inset:0; z-index:58; pointer-events:none; color:rgba(246,240,227,.20); }
+.marks i{ position:absolute; width:13px; height:13px; border:0 solid currentColor; }
+.marks i:nth-child(1){ top:24px; left:24px; border-top-width:1px; border-left-width:1px; }
+.marks i:nth-child(2){ top:24px; right:24px; border-top-width:1px; border-right-width:1px; }
+.marks i:nth-child(3){ bottom:24px; left:24px; border-bottom-width:1px; border-left-width:1px; }
+.marks i:nth-child(4){ bottom:24px; right:24px; border-bottom-width:1px; border-right-width:1px; }

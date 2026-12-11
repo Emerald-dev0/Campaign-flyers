@@ -1,0 +1,210 @@
+/* ============================================================
+   GRAPHIC 02 — A LETTER TO NACOSITES
+   1080 × 1350 · 4:5 · correspondence edition
+
+   The register is a page from a real correspondence file:
+   forest ink on bone paper, a typed header block, a ruled
+   body column, and the candidate's portrait pinned like a
+   photograph to the corner of the file. Restraint first.
+   ============================================================ */
+
+.canvas{
+  width:1080px; height:1350px;
+  background:
+    radial-gradient(80% 60% at 96% 4%, rgba(31,58,48,.10) 0%, rgba(31,58,48,0) 62%),
+    linear-gradient(174deg, #f6f0e2 0%, #f2ebdb 52%, #ebe2d0 100%);
+  color:#17251f;
+}
+
+/* paper tooth, warmer here */
+.grain{ opacity:.10; mix-blend-mode:multiply; background-size:210px 210px; }
+
+/* ---------- marks ---------- */
+.marks{ position:absolute; inset:0; z-index:58; pointer-events:none; color:rgba(30,54,44,.24); }
+.marks i{ position:absolute; width:13px; height:13px; border:0 solid currentColor; }
+.marks i:nth-child(1){ top:24px; left:24px; border-top-width:1px; border-left-width:1px; }
+.marks i:nth-child(2){ top:24px; right:24px; border-top-width:1px; border-right-width:1px; }
+.marks i:nth-child(3){ bottom:24px; left:24px; border-bottom-width:1px; border-left-width:1px; }
+.marks i:nth-child(4){ bottom:24px; right:24px; border-bottom-width:1px; border-right-width:1px; }
+
+/* ---------- masthead ---------- */
+.mast{
+  position:absolute; z-index:20;
+  top:56px; left:68px; right:68px;
+  display:flex; align-items:flex-start; justify-content:space-between;
+}
+.mast .lockup__org{ color:#1d2f27; }
+.mast .lockup__sub{ color:rgba(29,47,39,.56); }
+.lockup__divide{ width:1px; align-self:stretch; background:rgba(29,47,39,.20); margin:0 2px; }
+.mast__right{
+  text-align:right; font-size:8.5px; line-height:2; letter-spacing:.26em;
+  color:rgba(29,47,39,.50);
+}
+.mast-rule{
+  position:absolute; z-index:20;
+  top:146px; left:68px; width:944px; height:1px;
+  background:linear-gradient(90deg, rgba(31,58,48,.42), rgba(31,58,48,.10) 62%, rgba(31,58,48,.02));
+}
+
+/* ---------- file header ---------- */
+.meta{
+  position:absolute; z-index:20;
+  top:174px; left:68px;
+  width:470px;
+  display:grid; grid-template-columns:56px 1fr;
+  row-gap:5px;
+}
+.meta__k{
+  font-family:'Plex Mono', monospace;
+  font-size:8px; letter-spacing:.24em; text-transform:uppercase;
+  color:rgba(31,58,48,.44);
+  padding-top:3px;
+}
+.meta__v{
+  font-family:'Archivo', Arial, sans-serif;
+  font-variation-settings:'wght' 560;
+  font-size:10.5px; letter-spacing:.04em; line-height:1.5;
+  color:rgba(23,37,31,.82);
+}
+
+/* ---------- headline ---------- */
+.hed{ position:absolute; z-index:20; top:262px; left:64px; width:520px; }
+.hed__kicker{
+  display:block; margin-left:6px; margin-bottom:2px;
+  font-size:9.5px; letter-spacing:.34em;
+  color:rgba(31,58,48,.56);
+}
+.hed__word{
+  display:block;
+  font-family:'Fraunces', Georgia, serif;
+  font-variation-settings:'opsz' 144,'SOFT' 0,'WONK' 0,'wght' 356;
+  font-size:104px; line-height:.90;
+  letter-spacing:-.036em;
+  color:#152720;
+}
+
+/* ---------- letter body ---------- */
+.letter{
+  position:absolute; z-index:20;
+  top:414px; left:68px;
+  width:486px;
+}
+.letter__op{
+  font-family:'Newsreader', Georgia, serif;
+  font-style:italic;
+  font-variation-settings:'opsz' 24,'wght' 380;
+  font-size:20px;
+  color:#22392f;
+  margin-bottom:12px;
+}
+.letter p{
+  font-family:'Newsreader', Georgia, serif;
+  font-variation-settings:'opsz' 18,'wght' 360;
+  font-size:16.5px; line-height:1.60;
+  color:rgba(23,37,31,.78);
+  margin-bottom:10px;
+}
+.letter b{ font-variation-settings:'opsz' 18,'wght' 600; color:#12211a; }
+
+/* ---------- commitments ---------- */
+.principles{
+  position:absolute; z-index:20;
+  top:756px; left:68px;
+  width:486px;
+}
+.principles__head{ display:flex; align-items:baseline; gap:12px; }
+.principles__head span{
+  font-family:'Plex Mono', monospace;
+  font-size:9px; letter-spacing:.30em; text-transform:uppercase;
+  color:rgba(31,58,48,.70); white-space:nowrap;
+}
+.principles__head i{ flex:1; height:1px; background:rgba(31,58,48,.18); transform:translateY(-3px); }
+.principles ul{ list-style:none; margin:12px 0 0; padding:0; }
+.principles li{
+  display:grid; grid-template-columns:150px 1fr; gap:12px;
+  align-items:baseline;
+  padding:8px 0;
+  border-bottom:1px solid rgba(31,58,48,.10);
+}
+.principles li:last-child{ border-bottom:none; }
+.principles b{
+  font-family:'Archivo', Arial, sans-serif;
+  font-variation-settings:'wght' 640;
+  font-size:9.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:#1c3129;
+}
+.principles span{
+  font-family:'Newsreader', Georgia, serif;
+  font-variation-settings:'opsz' 16,'wght' 340;
+  font-size:15px; line-height:1.4;
+  color:rgba(23,37,31,.62);
+}
+
+/* ---------- portrait pinned to the file ---------- */
+.figure{
+  position:absolute; z-index:20;
+  right:52px; top:236px;
+  width:430px;
+  margin:0;
+}
+.figure::before{
+  content:"";
+  position:absolute; z-index:-1;
+  left:22px; top:20px; right:-12px; bottom:12px;
+  background:rgba(31,58,48,.06);
+  border:1px solid rgba(31,58,48,.09);
+}
+.figure img{
+  display:block; width:100%; height:auto;
+  background:#e7dfcd;
+  border:1px solid rgba(31,58,48,.16);
+  padding:0;
+}
+.figure figcaption{
+  margin-top:18px;
+  display:flex; flex-direction:column; gap:7px;
+  padding-left:2px;
+}
+.figure__name{
+  display:flex; align-items:center;
+  font-family:'Fraunces', Georgia, serif;
+  font-variation-settings:'opsz' 96,'SOFT' 0,'WONK' 0,'wght' 400;
+  font-size:30px; line-height:1; letter-spacing:.006em;
+  text-transform:uppercase;
+  color:#152720;
+}
+.figure__name .foil-slash{ width:5px; height:23px; margin-left:9px; }
+.figure__role{
+  font-family:'Plex Mono', monospace;
+  font-size:8px; line-height:1.8; letter-spacing:.20em; text-transform:uppercase;
+  color:rgba(31,58,48,.56);
+  max-width:330px;
+}
+
+/* ---------- signoff ---------- */
+.signoff{
+  position:absolute; z-index:20;
+  left:68px; bottom:112px;
+  width:486px;
+  padding-top:18px;
+  border-top:1px solid rgba(31,58,48,.24);
+}
+.signoff p{
+  font-family:'Fraunces', Georgia, serif;
+  font-style:italic;
+  font-variation-settings:'opsz' 28,'SOFT' 44,'WONK' 1,'wght' 330;
+  font-size:18px; line-height:1.5;
+  color:rgba(23,37,31,.72);
+}
+
+.footband{
+  position:absolute; z-index:20;
+  left:0; right:0; bottom:0; height:58px;
+  border-top:1px solid rgba(31,58,48,.18);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 68px;
+  font-family:'Plex Mono', monospace;
+  font-size:8px; letter-spacing:.24em; text-transform:uppercase;
+  color:rgba(31,58,48,.46);
+}
+.footband b{ color:#1d3a2e; font-weight:500; }

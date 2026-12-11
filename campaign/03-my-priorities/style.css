@@ -1,0 +1,166 @@
+/* ============================================================
+   GRAPHIC 03 — THE FIVE PRIORITIES
+   1080 × 1350 · 4:5 · the index edition
+
+   Breaks the series rhythm on purpose: a bone field, one
+   vermilion duotone portrait bleeding off the right edge,
+   and the five commitments set as a printed index ruled to
+   the page edge. Structure is the message.
+   ============================================================ */
+
+.canvas{
+  width:1080px; height:1350px;
+  background:linear-gradient(178deg, #f7f1e3 0%, #f3ecdc 58%, #eae0cd 100%);
+  color:#17120f;
+}
+
+.marks{ position:absolute; inset:0; z-index:58; pointer-events:none; color:rgba(58,26,18,.22); }
+.marks i{ position:absolute; width:13px; height:13px; border:0 solid currentColor; }
+.marks i:nth-child(1){ top:24px; left:24px; border-top-width:1px; border-left-width:1px; }
+.marks i:nth-child(2){ top:24px; right:24px; border-top-width:1px; border-right-width:1px; }
+.marks i:nth-child(3){ bottom:24px; left:24px; border-bottom-width:1px; border-left-width:1px; }
+.marks i:nth-child(4){ bottom:24px; right:24px; border-bottom-width:1px; border-right-width:1px; }
+
+/* a single rule of colour across the top — the series accent */
+.band{
+  position:absolute; z-index:21;
+  top:0; left:0; width:100%; height:7px;
+  background:linear-gradient(90deg,#8a3120 0%,#b8452b 42%,#c99a63 100%);
+}
+
+/* ---------- masthead ---------- */
+.mast{
+  position:absolute; z-index:22;
+  top:56px; left:64px; right:64px;
+  display:flex; align-items:flex-start; justify-content:space-between;
+}
+.lockup__org{ color:#1b1410; }
+.lockup__sub{ color:rgba(27,20,16,.55); }
+.lockup__divide{ width:1px; align-self:stretch; background:rgba(27,20,16,.18); }
+.mast__right{
+  text-align:right; font-size:8px; line-height:1.9; letter-spacing:.22em;
+  color:rgba(27,20,16,.46);
+}
+
+/* ---------- title ---------- */
+.title{ position:absolute; z-index:22; top:158px; left:60px; }
+.title__k{
+  display:block; margin-left:6px; margin-bottom:16px;
+  font-size:9px; letter-spacing:.32em;
+  color:#a2432a;
+}
+.title__h{
+  display:block;
+  font-family:'Fraunces', Georgia, serif;
+  font-variation-settings:'opsz' 144,'SOFT' 0,'WONK' 0,'wght' 300;
+  font-size:132px; line-height:.845; letter-spacing:-.04em;
+  color:#181110;
+}
+.title__h .foil-slash{ width:10px; height:.60em; margin-left:.06em; transform:skewX(11deg); }
+
+/* ---------- portrait plate ---------- */
+.plate{
+  position:absolute; z-index:20;
+  right:0; top:250px;
+  width:600px; height:1080px;
+  overflow:hidden;
+}
+.plate img{
+  position:absolute; right:-120px; bottom:-30px;
+  width:730px; height:auto;
+  filter:contrast(1.04) saturate(.96);
+  -webkit-mask-image:
+    linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.55) 9%, #000 24%, #000 100%),
+    linear-gradient(180deg, #000 0%, #000 74%, rgba(0,0,0,.6) 88%, rgba(0,0,0,0) 100%);
+  -webkit-mask-composite:source-in;
+          mask-image:
+    linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.55) 9%, #000 24%, #000 100%),
+    linear-gradient(180deg, #000 0%, #000 74%, rgba(0,0,0,.6) 88%, rgba(0,0,0,0) 100%);
+  mask-composite:intersect;
+  }
+
+/* ---------- lede ---------- */
+.lede{
+  position:absolute; z-index:24;
+  left:60px; top:548px; width:452px;
+}
+.lede__k{
+  display:block; margin-bottom:10px;
+  font-size:8.5px; letter-spacing:.30em;
+  color:#a2432a;
+}
+.lede p{
+  font-family:'Newsreader', Georgia, serif;
+  font-variation-settings:'opsz' 20,'wght' 360;
+  font-size:17px; line-height:1.55;
+  color:rgba(26,19,16,.76);
+}
+
+/* ---------- the index ---------- */
+.index{
+  position:absolute; z-index:24;
+  left:60px; bottom:214px;
+  width:566px;
+}
+.index__row{
+  display:grid; grid-template-columns:44px 1fr;
+  row-gap:5px;
+  padding:15px 0 13px;
+  border-top:1px solid rgba(38,20,14,.20);
+}
+.index__row:first-child{ border-top:2px solid #a2432a; }
+.num{
+  font-family:'Plex Mono', monospace;
+  font-size:9.5px; letter-spacing:.16em;
+  color:#a2432a;
+  padding-top:5px;
+}
+.term{
+  font-family:'Archivo', Arial, sans-serif;
+  font-variation-settings:'wght' 660;
+  font-size:15px; letter-spacing:.14em; text-transform:uppercase;
+  color:#1a1310;
+}
+.desc{
+  grid-column:2;
+  font-family:'Newsreader', Georgia, serif;
+  font-variation-settings:'opsz' 17,'wght' 340;
+  font-size:15.5px; line-height:1.45;
+  color:rgba(26,19,16,.60);
+}
+
+/* ---------- footer ---------- */
+.foot{
+  position:absolute; z-index:24;
+  left:0; right:0; bottom:0;
+  padding:0 64px 40px;
+  display:flex; align-items:flex-end; justify-content:space-between;
+}
+.foot::before{
+  content:""; position:absolute; left:64px; right:64px; top:0; height:1px;
+  background:rgba(38,20,14,.22);
+}
+.foot{ padding-top:0; }
+.foot__name{
+  display:flex; align-items:center;
+  font-family:'Fraunces', Georgia, serif;
+  font-variation-settings:'opsz' 96,'SOFT' 0,'WONK' 0,'wght' 400;
+  font-size:42px; line-height:1; text-transform:uppercase;
+  letter-spacing:.005em;
+  color:#171110;
+}
+.foot__name .foil-slash{ width:6px; height:30px; margin-left:10px; }
+.foot__meta{
+  display:flex; flex-direction:column; align-items:flex-end; gap:5px;
+  text-align:right;
+  font-family:'Plex Mono', monospace;
+  font-size:8px; letter-spacing:.22em; text-transform:uppercase;
+  color:rgba(27,20,16,.50);
+}
+.foot__meta b{
+  font-family:'Archivo', Arial, sans-serif;
+  font-variation-settings:'wght' 620;
+  font-size:12px; letter-spacing:.10em;
+  color:#1a1310;
+}
+.foot__sub{ color:rgba(27,20,16,.40); }
